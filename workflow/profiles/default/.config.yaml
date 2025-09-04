@@ -1,0 +1,26 @@
+software-deployment-method:
+  - conda
+conda-prefix: /.snakemake/envs/smk_wes
+printshellcmds: True
+keep-incomplete: True
+cores: 80
+resources:
+  mem_mb: 500000  # 500GB
+default-resources:
+  mem_mb: 5000  # 5GB
+set-threads:
+  fastp: 4
+  fastqc: 4
+  bwamem2: 10
+  vep: 5
+set-resources:
+  mark_duplicates:
+    mem_mb: 100000  # 100GB
+  base_recalibrator:
+    mem_mb: 50000  # 50GB
+  apply_bqsr:
+    mem_mb: 50000  # 50GB
+  gtf2bed:
+    mem_mb: 8000  # 8GB
+  snpeff:
+    mem_mb: 50000  # 50GB

@@ -1,0 +1,22 @@
+include: "rules/common.smk"
+
+
+rule all:
+    input:
+        get_targets(),
+
+
+if TO_CLEAN_FQ:
+
+    include: "rules/qc/fastp.smk"
+
+
+include: "rules/qc/qc.smk"
+include: f"rules/mapper/{MAPPER}.smk"
+include: "rules/gatk/mark_duplicates.smk"
+include: "rules/gatk/base_recalibration.smk"
+include: "rules/bedops/gtf2bed.smk"
+include: "rules/bedtools/merge_bed.smk"
+include: "rules/samtools/faidx.smk"
+include: "rules/bedtools/slop_bed.smk"
+include: "rules/samtools/mpileup.smk"
