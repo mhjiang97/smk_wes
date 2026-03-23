@@ -12,7 +12,6 @@ rule base_recalibrator:
             [f"--known-sites {site}" for site in config["polymorphism_known"]]
         ),
     resources:
-        mem_mb=1,
         tmpdir=lambda wildcards: f"{MAPPER}/{wildcards.sample}",
     log:
         "logs/{sample}/base_recalibrator.log",
@@ -39,9 +38,10 @@ rule apply_bqsr:
     output:
         bam=protected(f"{MAPPER}/{{sample}}/{{sample}}.sorted.md.recal.bam"),
         bai=temp(f"{MAPPER}/{{sample}}/{{sample}}.sorted.md.recal.bai"),
-        bai_renamed=protected(f"{MAPPER}/{{sample}}/{{sample}}.sorted.md.recal.bam.bai"),
+        bai_renamed=protected(
+            f"{MAPPER}/{{sample}}/{{sample}}.sorted.md.recal.bam.bai"
+        ),
     resources:
-        mem_mb=1,
         tmpdir=lambda wildcards: f"{MAPPER}/{wildcards.sample}",
     log:
         "logs/{sample}/apply_bqsr.log",

@@ -4,7 +4,9 @@
 def get_targets():
     targets = []
 
-    targets += [f"{MAPPER}/{sample}/{sample}.sorted.md.recal.bam" for sample in SAMPLES]
+    targets += [
+        f"{MAPPER}/{sample}/{sample}.sorted.md.recal.bam" for sample in SAMPLES
+    ]
 
     if TO_CLEAN_FQ:
         targets += [f"fastp/{sample}/{sample}.json" for sample in SAMPLES]

@@ -9,7 +9,6 @@ rule gtf_to_exon_bed:
     output:
         bed=temp(f"{bed_exon}.tmp"),
     resources:
-        mem_mb=1,
         tmpdir=Path(config["gtf"]).parent.as_posix(),
     log:
         "logs/gtf_to_exon_bed.log",
